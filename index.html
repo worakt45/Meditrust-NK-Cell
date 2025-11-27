@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global ATMP & Cell Therapy Intelligence</title>
+    <meta name="description" content="Global research insights on ATMP, NK Cells, and Stem Cells.">
+
+    <!-- 1. Preconnect to Font Source -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- 2. Tailwind CSS (Play CDN for standalone usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 3. Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', '"Inter"', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 
+                            600: '#0d9488', 700: '#0f766e', 900: '#134e4a',
+                            dark: '#2dd4bf'
+                        },
+                        neutral: {
+                            850: '#1f1f1f', 900: '#171717', 950: '#0a0a0a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Essential CSS for layout stability */
+        .chart-wrapper { position: relative; width: 100%; height: 300px; }
+        @media (min-width: 768px) { .chart-wrapper { height: 400px; } }
+        body, div, nav, button, section, p, h1, h2, h3, h4, span, a {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
+
+    <!-- 4. Load Charting Libraries (Standard CDNs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body class="bg-neutral-50 text-neutral-800 dark:bg-neutral-950 dark:text-neutral-200 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div class="w-8 h-8 bg-medical-500 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-lg">Rx</div>
+                <h1 class="text-lg md:text-xl font-bold text-medical-900 dark:text-medical-dark tracking-tight hidden sm:block">ATMP Intelligence</h1>
+            </div>
+            
+            <div class="flex items-center gap-2 md:gap-4">
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                    <a href="#overview" class="hover:text-medical-700 dark:hover:text-medical-dark transition-colors" data-i18n="nav_overview">ภาพรวม</a>
+                    <a href="#technologies" class="hover:text-medical-700 dark:hover:text-medical-dark transition-colors" data-i18n="nav_tech">เทคโนโลยี</a>
+                    <a href="#trends" class="hover:text-medical-700 dark:hover:text-medical-dark transition-colors" data-i18n="nav_trends">แนวโน้มโลก</a>
+                </div>
+
+                <!-- Settings -->
+                <div class="flex items-center gap-2 border-l border-neutral-300 dark:border-neutral-700 pl-2 md:pl-4">
+                    <!-- Language -->
+                    <div class="flex text-xs font-bold rounded-md overflow-hidden border border-neutral-300 dark:border-neutral-700">
+                        <button onclick="window.app.setLang('en')" class="px-2 py-1 transition-colors lang-btn" id="lang-en">EN</button>
+                        <button onclick="window.app.setLang('zh')" class="px-2 py-1 transition-colors border-l border-r border-neutral-300 dark:border-neutral-700 lang-btn" id="lang-zh">CN</button>
+                        <button onclick="window.app.setLang('th')" class="px-2 py-1 lang-btn" id="lang-th">TH</button>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="window.app.toggleTheme()" class="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-neutral-600 dark:text-yellow-400">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 24.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="container mx-auto px-4 py-12 md:py-16 text-center max-w-4xl">
+        <span data-i18n="hero_badge" class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-medical-700 dark:text-medical-dark uppercase bg-medical-50 dark:bg-medical-900/30 rounded-full border border-medical-100 dark:border-medical-900">
+            Source Report Analysis: Global Regenerative Medicine
+        </span>
+        <h2 class="text-3xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-6 leading-tight">
+            <span data-i18n="hero_title_pre">การปฏิวัติวงการแพทย์ด้วย</span> <br class="md:hidden" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-500 to-medical-700 dark:from-medical-400 dark:to-medical-600">ATMP, NK Cells, Stem Cells</span>
+        </h2>
+        <p data-i18n="hero_desc" class="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed mb-8">
+            สรุปข้อมูลเชิงลึกจากการวิจัยทั่วโลกเกี่ยวกับผลิตภัณฑ์ยาบำบัดขั้นสูง (ATMP) เจาะลึกนวัตกรรมเซลล์บำบัด และทิศทางตลาดสุขภาพแห่งอนาคต
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="document.getElementById('technologies').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 bg-medical-600 dark:bg-medical-500 text-white font-semibold rounded-lg shadow-lg hover:bg-medical-700 transition-all hover:-translate-y-1" data-i18n="btn_explore">สำรวจเทคโนโลยี</button>
+            <button onclick="document.getElementById('trends').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 bg-white dark:bg-neutral-800 text-medical-700 dark:text-medical-dark border border-medical-200 dark:border-neutral-700 font-semibold rounded-lg hover:bg-medical-50 transition-all" data-i18n="btn_stats">ดูข้อมูลสถิติ</button>
+        </div>
+    </header>
+
+    <!-- KPIs -->
+    <section id="overview" class="bg-white dark:bg-neutral-900 border-y border-neutral-200 dark:border-neutral-800 py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <h3 data-i18n="kpi_title" class="text-2xl font-bold text-neutral-800 dark:text-white mb-3">ตัวเลขสำคัญในวงการ</h3>
+                <p data-i18n="kpi_subtitle" class="text-neutral-500 dark:text-neutral-400">ภาพรวมมูลค่าตลาดและจำนวนงานวิจัยที่กำลังดำเนินอยู่ทั่วโลก</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- KPI Items -->
+                <div class="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700">
+                    <div class="text-medical-500 dark:text-medical-400 mb-2 text-4xl">★</div>
+                    <div class="text-4xl font-bold text-neutral-900 dark:text-white mb-1 counter" data-target="98">0</div>
+                    <div data-i18n="kpi_1_label" class="text-sm font-semibold text-neutral-500 dark:text-neutral-400 uppercase">พันล้าน USD (2030)</div>
+                    <p data-i18n="kpi_1_sub" class="text-xs text-neutral-400 mt-2">CAGR +22%</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700">
+                    <div class="text-medical-500 dark:text-medical-400 mb-2 text-4xl">●</div>
+                    <div class="text-4xl font-bold text-neutral-900 dark:text-white mb-1 counter" data-target="2500">0</div>
+                    <div data-i18n="kpi_2_label" class="text-sm font-semibold text-neutral-500 dark:text-neutral-400 uppercase">การทดลองทางคลินิก</div>
+                    <p data-i18n="kpi_2_sub" class="text-xs text-neutral-400 mt-2">Oncology & Autoimmune</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700">
+                    <div class="text-medical-500 dark:text-medical-400 mb-2 text-4xl">▲</div>
+                    <div class="text-4xl font-bold text-neutral-900 dark:text-white mb-1 counter" data-target="15">0</div>
+                    <div data-i18n="kpi_3_label" class="text-sm font-semibold text-neutral-500 dark:text-neutral-400 uppercase">ผลิตภัณฑ์รออนุมัติ</div>
+                    <p data-i18n="kpi_3_sub" class="text-xs text-neutral-400 mt-2">ปีงบประมาณปัจจุบัน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Deep Dive -->
+    <section id="technologies" class="py-16 container mx-auto px-4">
+        <div class="flex flex-col md:flex-row gap-12">
+            <!-- Sidebar -->
+            <div class="md:w-1/3 space-y-6">
+                <div>
+                    <h3 data-i18n="tech_title" class="text-2xl font-bold text-neutral-800 dark:text-white mb-4">เจาะลึกเทคโนโลยี</h3>
+                    <p data-i18n="tech_desc" class="text-neutral-600 dark:text-neutral-400 mb-6 text-sm leading-relaxed">เลือกหัวข้อด้านล่างเพื่อดูรายละเอียดความก้าวหน้าทางวิทยาศาสตร์</p>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="window.app.updateTechView('nk')" id="btn-nk" class="tech-btn w-full text-left px-5 py-4 rounded-xl border border-medical-200 bg-medical-50 dark:bg-medical-900/40 dark:border-medical-800 text-medical-800 dark:text-medical-100 font-semibold shadow-sm transition-all flex justify-between items-center group">
+                        <span data-i18n="tab_nk">NK Cells</span><span class="text-xl">→</span>
+                    </button>
+                    <button onclick="window.app.updateTechView('stem')" id="btn-stem" class="tech-btn w-full text-left px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-700 font-medium transition-all flex justify-between items-center group">
+                        <span data-i18n="tab_stem">Stem Cells</span><span class="text-xl">→</span>
+                    </button>
+                    <button onclick="window.app.updateTechView('atmp')" id="btn-atmp" class="tech-btn w-full text-left px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-700 font-medium transition-all flex justify-between items-center group">
+                        <span data-i18n="tab_atmp">ATMP Overview</span><span class="text-xl">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="md:w-2/3 bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-6 md:p-8 shadow-sm">
+                
+                <!-- NK Content -->
+                <div id="content-nk" class="tech-content animate-fade-in">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-medical-800 dark:text-medical-300">Natural Killer (NK) Cells</h4>
+                            <span class="text-xs bg-medical-100 dark:bg-medical-900 text-medical-800 dark:text-medical-200 px-2 py-1 rounded mt-2 inline-block">Immunotherapy Focus</span>
+                        </div>
+                        <div class="text-4xl text-medical-200 dark:text-medical-800">⛨</div>
+                    </div>
+                    <p data-i18n="nk_content" class="text-neutral-600 dark:text-neutral-300 mb-6">NK Cells หรือ "เซลล์เพชฌฆาต" เป็นด่านหน้าของระบบภูมิคุ้มกัน งานวิจัยปัจจุบันมุ่งเน้น CAR-NK ที่ปลอดภัยกว่า CAR-T</p>
+                    <div class="mb-6">
+                        <h5 data-i18n="chart_nk_title" class="text-sm font-bold text-neutral-500 dark:text-neutral-400 mb-3 text-center">แนวโน้มงานวิจัย CAR-NK</h5>
+                        <div class="chart-wrapper"><canvas id="nkTrendChart"></canvas></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-neutral-50 dark:bg-neutral-800 p-4 rounded-lg border border-neutral-100 dark:border-neutral-700">
+                            <h5 data-i18n="pros" class="font-bold text-sm mb-2 text-neutral-800 dark:text-neutral-200">ข้อดี</h5>
+                            <ul data-i18n="nk_pros" class="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-disc list-inside"><li>Allogeneic</li><li>Low CRS risk</li></ul>
+                        </div>
+                        <div class="bg-neutral-50 dark:bg-neutral-800 p-4 rounded-lg border border-neutral-100 dark:border-neutral-700">
+                            <h5 data-i18n="cons" class="font-bold text-sm mb-2 text-neutral-800 dark:text-neutral-200">ความท้าทาย</h5>
+                            <ul data-i18n="nk_cons" class="text-sm text-neutral-600 dark:text-neutral-400 space-y-1 list-disc list-inside"><li>Short persistence</li><li>Cryopreservation</li></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stem Content -->
+                <div id="content-stem" class="tech-content hidden animate-fade-in">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-amber-700 dark:text-amber-500">Stem Cells (MSCs & iPSCs)</h4>
+                            <span class="text-xs bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-2 py-1 rounded mt-2 inline-block">Regenerative Focus</span>
+                        </div>
+                        <div class="text-4xl text-amber-200 dark:text-amber-900">◈</div>
+                    </div>
+                    <p data-i18n="stem_content" class="text-neutral-600 dark:text-neutral-300 mb-6">การวิจัย Stem Cell ขยายจากไขกระดูกสู่การใช้ MSCs และเทคโนโลยี iPSCs</p>
+                    <div class="mb-6">
+                        <h5 data-i18n="chart_stem_title" class="text-sm font-bold text-neutral-500 dark:text-neutral-400 mb-3 text-center">สัดส่วนการประยุกต์ใช้</h5>
+                        <div class="chart-wrapper"><canvas id="stemAppChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- ATMP Content -->
+                <div id="content-atmp" class="tech-content hidden animate-fade-in">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-indigo-700 dark:text-indigo-400">ATMP Classification</h4>
+                            <span class="text-xs bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 px-2 py-1 rounded mt-2 inline-block">Regulatory View</span>
+                        </div>
+                        <div class="text-4xl text-indigo-200 dark:text-indigo-900">❖</div>
+                    </div>
+                    <p data-i18n="atmp_content" class="text-neutral-600 dark:text-neutral-300 mb-4">ATMP คือยาชีวภาพซับซ้อน แบ่งเป็น 3 กลุ่มหลัก:</p>
+                    <div class="space-y-3">
+                        <div class="border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-r-lg"><h5 class="font-bold text-blue-900 dark:text-blue-300">1. Gene Therapy</h5><p data-i18n="atmp_1_desc" class="text-sm text-blue-800 dark:text-blue-200">แก้ไขยีน (CRISPR)</p></div>
+                        <div class="border-l-4 border-green-500 bg-green-50 dark:bg-green-900/20 p-4 rounded-r-lg"><h5 class="font-bold text-green-900 dark:text-green-300">2. Somatic Cell</h5><p data-i18n="atmp_2_desc" class="text-sm text-green-800 dark:text-green-200">เซลล์บำบัด (NK, MSC)</p></div>
+                        <div class="border-l-4 border-purple-500 bg-purple-50 dark:bg-purple-900/20 p-4 rounded-r-lg"><h5 class="font-bold text-purple-900 dark:text-purple-300">3. Tissue Engineered</h5><p data-i18n="atmp_3_desc" class="text-sm text-purple-800 dark:text-purple-200">วิศวกรรมเนื้อเยื่อ</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Trends (Plotly) -->
+    <section id="trends" class="bg-neutral-900 dark:bg-black text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-8 mb-10">
+                <div class="md:w-1/3">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-4"><span data-i18n="trends_title">สมรภูมิการวิจัยโลก</span><br><span class="text-medical-400 text-base">Global Research Landscape</span></h3>
+                    <p data-i18n="trends_desc" class="text-neutral-400 mb-6">เปรียบเทียบปริมาณงานวิจัยระหว่าง USA, China, และ EU</p>
+                    <div class="flex gap-4 text-sm"><span class="text-blue-400">● USA</span> <span class="text-red-400">● China</span> <span class="text-yellow-400">● EU</span></div>
+                </div>
+                <div class="md:w-2/3 w-full">
+                    <div id="globalComparisonChart" class="w-full h-[400px] bg-neutral-800 dark:bg-neutral-900 rounded-xl border border-neutral-700 shadow-xl overflow-hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges -->
+    <section id="challenges" class="py-16 container mx-auto px-4 bg-medical-50 dark:bg-neutral-900/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h3 data-i18n="chal_title" class="text-2xl font-bold text-neutral-800 dark:text-white">ความท้าทาย</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-100 dark:border-neutral-700"><div class="text-red-500 font-bold text-xl mb-2">$</div><h4 data-i18n="c1_title" class="font-bold mb-2 text-neutral-900 dark:text-white">ต้นทุนการผลิต</h4><p data-i18n="c1_desc" class="text-sm text-neutral-600 dark:text-neutral-400">GMP ซับซ้อนและแพง</p></div>
+                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-100 dark:border-neutral-700"><div class="text-orange-500 font-bold text-xl mb-2">⚖</div><h4 data-i18n="c2_title" class="font-bold mb-2 text-neutral-900 dark:text-white">กฎระเบียบ</h4><p data-i18n="c2_desc" class="text-sm text-neutral-600 dark:text-neutral-400">มาตรฐานเข้มงวด อนุมัตินาน</p></div>
+                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-100 dark:border-neutral-700"><div class="text-blue-500 font-bold text-xl mb-2">❄</div><h4 data-i18n="c3_title" class="font-bold mb-2 text-neutral-900 dark:text-white">โลจิสติกส์</h4><p data-i18n="c3_desc" class="text-sm text-neutral-600 dark:text-neutral-400">Cryogenic Cold Chain</p></div>
+                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-100 dark:border-neutral-700"><div class="text-purple-500 font-bold text-xl mb-2">⚠</div><h4 data-i18n="c4_title" class="font-bold mb-2 text-neutral-900 dark:text-white">ผลข้างเคียง</h4><p data-i18n="c4_desc" class="text-sm text-neutral-600 dark:text-neutral-400">กลายพันธุ์ / ต่อต้าน</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 py-10 text-center text-sm text-neutral-500">
+        <div class="container mx-auto px-4">
+            <div class="max-w-md mx-auto bg-neutral-50 dark:bg-neutral-900 rounded-xl p-6 border border-neutral-100 dark:border-neutral-800 mb-6">
+                <h4 data-i18n="footer_contact_title" class="font-bold text-lg text-medical-800 dark:text-medical-400 mb-3">ต้องการข้อมูลเพิ่มเติม?</h4>
+                <div class="flex flex-col gap-3 items-center">
+                    <p class="flex items-center gap-2"><span class="text-neutral-400">Website:</span> <a href="https://meditrust-th.com" target="_blank" class="text-medical-600 dark:text-medical-400 font-semibold hover:underline">Meditrust-th.com</a></p>
+                    <p class="flex items-center gap-2"><span class="text-neutral-400">Tel:</span> <a href="tel:0958755599" class="text-neutral-800 dark:text-neutral-200 font-bold hover:text-medical-600 dark:hover:text-medical-400 text-lg">095-875-5599</a></p>
+                </div>
+            </div>
+            <p data-i18n="footer_copy" class="text-xs text-neutral-400">© 2024 Global ATMP Intelligence Report Synthesis.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC -->
+    <script>
+        // Define app globally on window object to ensure access from HTML onclick
+        window.app = (function() {
+            
+            const state = {
+                currentLang: 'th',
+                currentTheme: localStorage.getItem('theme') || 'light',
+                charts: {}
+            };
+
+            const i18n = {
+                th: {
+                    nav_overview: "ภาพรวม", nav_tech: "เทคโนโลยี", nav_trends: "แนวโน้มโลก",
+                    hero_badge: "บทวิเคราะห์จากรายงานการวิจัยระดับโลก",
+                    hero_title_pre: "การปฏิวัติวงการแพทย์ด้วย",
+                    hero_desc: "สรุปข้อมูลเชิงลึกเกี่ยวกับ ATMP, NK Cells และ Stem Cells",
+                    btn_explore: "สำรวจเทคโนโลยี", btn_stats: "ดูข้อมูลสถิติ",
+                    kpi_title: "ตัวเลขสำคัญในวงการ", kpi_subtitle: "ภาพรวมมูลค่าตลาดและงานวิจัยทั่วโลก",
+                    kpi_1_label: "พันล้าน USD (2030)", kpi_1_sub: "CAGR +22%",
+                    kpi_2_label: "การทดลองทางคลินิก", kpi_2_sub: "Oncology & Autoimmune",
+                    kpi_3_label: "ผลิตภัณฑ์รออนุมัติ", kpi_3_sub: "ปีงบประมาณปัจจุบัน",
+                    tech_title: "เจาะลึกเทคโนโลยี", tech_desc: "รายละเอียดความก้าวหน้า NK Cells และ MSCs",
+                    tab_nk: "NK Cells", tab_stem: "Stem Cells", tab_atmp: "ATMP Overview",
+                    nk_content: "NK Cells (เซลล์เพชฌฆาต) คือด่านหน้าภูมิคุ้มกัน งานวิจัยเน้น CAR-NK ที่ปลอดภัยกว่า CAR-T",
+                    chart_nk_title: "แนวโน้มงานวิจัย CAR-NK",
+                    pros: "ข้อดี", nk_pros: "<li>Allogeneic</li><li>Low CRS risk</li>",
+                    cons: "ความท้าทาย", nk_cons: "<li>Short persistence</li><li>Cryopreservation</li>",
+                    stem_content: "การวิจัย Stem Cell ขยายสู่ MSCs และ iPSCs",
+                    chart_stem_title: "สัดส่วนการประยุกต์ใช้",
+                    atmp_content: "ATMP แบ่งเป็น 3 กลุ่มหลัก:",
+                    atmp_1_desc: "แก้ไขยีน (CRISPR)", atmp_2_desc: "เซลล์บำบัด (NK, MSC)", atmp_3_desc: "วิศวกรรมเนื้อเยื่อ",
+                    trends_title: "สมรภูมิการวิจัยโลก", trends_desc: "เปรียบเทียบงานวิจัยระหว่าง USA, China, และ EU",
+                    chal_title: "ความท้าทาย",
+                    c1_title: "ต้นทุนการผลิต", c1_desc: "GMP ซับซ้อนและแพง",
+                    c2_title: "กฎระเบียบ", c2_desc: "มาตรฐานเข้มงวด",
+                    c3_title: "โลจิสติกส์", c3_desc: "Cold Chain",
+                    c4_title: "ผลข้างเคียง", c4_desc: "กลายพันธุ์ / ต่อต้าน",
+                    footer_contact_title: "ต้องการข้อมูลเพิ่มเติม?", footer_copy: "© 2024 สรุปรายงานข่าวกรอง ATMP",
+                    chart_nk_label: "จำนวนการทดลอง",
+                    chart_stem_labels: ['กระดูก', 'ระบบประสาท', 'หัวใจ', 'ภูมิคุ้มกัน', 'อื่นๆ'],
+                    chart_plotly_labels: ["จำนวนโครงการ"]
+                },
+                en: {
+                    nav_overview: "Overview", nav_tech: "Technology", nav_trends: "Global Trends",
+                    hero_badge: "Global Research Report",
+                    hero_title_pre: "Revolutionizing Medicine with",
+                    hero_desc: "Deep dive into ATMP, NK Cells, and Stem Cells market directions.",
+                    btn_explore: "Explore Tech", btn_stats: "View Stats",
+                    kpi_title: "Key Metrics", kpi_subtitle: "Market valuation and global research volume",
+                    kpi_1_label: "Billion USD (2030)", kpi_1_sub: "CAGR +22%",
+                    kpi_2_label: "Active Trials", kpi_2_sub: "Oncology & Autoimmune",
+                    kpi_3_label: "Pending Approvals", kpi_3_sub: "Current Fiscal Year",
+                    tech_title: "Technology Deep Dive", tech_desc: "Advancements in NK Cells and MSCs",
+                    tab_nk: "NK Cells", tab_stem: "Stem Cells", tab_atmp: "ATMP Overview",
+                    nk_content: "NK Cells are innate immunity frontline. Focus on CAR-NK for better safety than CAR-T.",
+                    chart_nk_title: "CAR-NK Research Trend",
+                    pros: "Pros", nk_pros: "<li>Allogeneic</li><li>Low CRS risk</li>",
+                    cons: "Cons", nk_cons: "<li>Short persistence</li><li>Cryopreservation</li>",
+                    stem_content: "Stem Cell research expanding to MSCs and iPSCs.",
+                    chart_stem_title: "Clinical Applications",
+                    atmp_content: "ATMP groups:",
+                    atmp_1_desc: "Gene Editing (CRISPR)", atmp_2_desc: "Cell Therapy (NK, MSC)", atmp_3_desc: "Tissue Eng.",
+                    trends_title: "Global Landscape", trends_desc: "Research volume: USA vs China vs EU",
+                    chal_title: "Challenges",
+                    c1_title: "Cost", c1_desc: "High GMP costs",
+                    c2_title: "Regulations", c2_desc: "Strict standards",
+                    c3_title: "Logistics", c3_desc: "Cold Chain",
+                    c4_title: "Safety", c4_desc: "Mutations / Rejection",
+                    footer_contact_title: "Need info?", footer_copy: "© 2024 Global ATMP Intelligence.",
+                    chart_nk_label: "Clinical Trials",
+                    chart_stem_labels: ['Orthopedic', 'Neurology', 'Cardiology', 'Autoimmune', 'Others'],
+                    chart_plotly_labels: ["Projects Count"]
+                },
+                zh: {
+                    nav_overview: "概览", nav_tech: "技术", nav_trends: "趋势",
+                    hero_badge: "全球研究报告",
+                    hero_title_pre: "医学革命：",
+                    hero_desc: "ATMP、NK细胞和干细胞的深入见解。",
+                    btn_explore: "探索技术", btn_stats: "查看数据",
+                    kpi_title: "关键指标", kpi_subtitle: "市场估值与全球研究",
+                    kpi_1_label: "十亿美元 (2030)", kpi_1_sub: "复合增长 +22%",
+                    kpi_2_label: "活跃试验", kpi_2_sub: "肿瘤与自身免疫",
+                    kpi_3_label: "待批产品", kpi_3_sub: "本财年",
+                    tech_title: "技术深究", tech_desc: "NK细胞与MSC的进展",
+                    tab_nk: "NK细胞", tab_stem: "干细胞", tab_atmp: "ATMP概览",
+                    nk_content: "NK细胞是免疫前线。CAR-NK比CAR-T更安全。",
+                    chart_nk_title: "CAR-NK趋势",
+                    pros: "优势", nk_pros: "<li>同种异体</li><li>低CRS风险</li>",
+                    cons: "挑战", nk_cons: "<li>存活短</li><li>冷冻困难</li>",
+                    stem_content: "干细胞研究扩展至MSC和iPSC。",
+                    chart_stem_title: "临床应用",
+                    atmp_content: "ATMP分类:",
+                    atmp_1_desc: "基因编辑", atmp_2_desc: "细胞治疗", atmp_3_desc: "组织工程",
+                    trends_title: "全球格局", trends_desc: "美中欧研究对比",
+                    chal_title: "挑战",
+                    c1_title: "成本", c1_desc: "GMP昂贵",
+                    c2_title: "法规", c2_desc: "标准严格",
+                    c3_title: "物流", c3_desc: "冷链运输",
+                    c4_title: "安全", c4_desc: "突变/排斥",
+                    footer_contact_title: "更多信息?", footer_copy: "© 2024 全球ATMP情报。",
+                    chart_nk_label: "试验数量",
+                    chart_stem_labels: ['骨科', '神经', '心脏', '免疫', '其他'],
+                    chart_plotly_labels: ["项目数"]
+                }
+            };
+
+            function setLang(lang) {
+                state.currentLang = lang;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if(i18n[lang][key]) {
+                        if(key.includes('pros')||key.includes('cons')) el.innerHTML = i18n[lang][key];
+                        else el.innerText = i18n[lang][key];
+                    }
+                });
+                ['en','zh','th'].forEach(l => {
+                    document.getElementById(`lang-${l}`).className = l===lang ? "px-2 py-1 bg-medical-500 text-white lang-btn" : "px-2 py-1 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors lang-btn";
+                });
+                updateChartData();
+            }
+
+            function toggleTheme() {
+                state.currentTheme = state.currentTheme==='light'?'dark':'light';
+                applyTheme();
+            }
+
+            function applyTheme() {
+                const html = document.documentElement;
+                if(state.currentTheme==='dark') html.classList.add('dark'); else html.classList.remove('dark');
+                localStorage.setItem('theme', state.currentTheme);
+                updateChartsTheme();
+            }
+
+            function updateTechView(tech) {
+                document.querySelectorAll('.tech-btn').forEach(btn => btn.className = `tech-btn w-full text-left px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-700 font-medium transition-all flex justify-between items-center group`);
+                document.getElementById(`btn-${tech}`).className = `tech-btn w-full text-left px-5 py-4 rounded-xl border border-medical-200 bg-medical-50 dark:bg-medical-900/40 dark:border-medical-800 text-medical-800 dark:text-medical-100 font-semibold shadow-sm transition-all flex justify-between items-center group`;
+                document.querySelectorAll('.tech-content').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`content-${tech}`).classList.remove('hidden');
+            }
+
+            function updateChartsTheme() {
+                const color = state.currentTheme==='dark'?'#d4d4d4':'#666';
+                const grid = state.currentTheme==='dark'?'#404040':'#e5e5e5';
+                if(state.charts.nk) {
+                    state.charts.nk.options.scales.x.ticks.color=color;
+                    state.charts.nk.options.scales.y.ticks.color=color;
+                    state.charts.nk.options.scales.y.grid.color=grid;
+                    state.charts.nk.update();
+                }
+                if(state.charts.stem) {
+                    state.charts.stem.options.plugins.legend.labels.color=color;
+                    state.charts.stem.update();
+                }
+                const p = document.getElementById('globalComparisonChart');
+                if(p && p.data) Plotly.relayout(p, { 'font.color':color, 'xaxis.gridcolor':grid, 'xaxis.color':color, 'yaxis.color':color });
+            }
+
+            function updateChartData() {
+                const d = i18n[state.currentLang];
+                if(state.charts.nk) { state.charts.nk.data.datasets[0].label=d.chart_nk_label; state.charts.nk.update(); }
+                if(state.charts.stem) { state.charts.stem.data.labels=d.chart_stem_labels; state.charts.stem.update(); }
+                const p = document.getElementById('globalComparisonChart');
+                if(p && p.data) Plotly.relayout(p, {'xaxis.title.text': d.chart_plotly_labels[0]});
+            }
+
+            function initCharts() {
+                if(typeof Chart === 'undefined' || typeof Plotly === 'undefined') return;
+                Chart.defaults.font.family = "'Noto Sans Thai', 'sans-serif'";
+
+                const nkCtx = document.getElementById('nkTrendChart')?.getContext('2d');
+                if(nkCtx) {
+                    state.charts.nk = new Chart(nkCtx, {
+                        type: 'line',
+                        data: {
+                            labels: ['2018','2019','2020','2021','2022','2023','2024'],
+                            datasets: [{ label: i18n.th.chart_nk_label, data: [120,150,210,300,420,580,750], borderColor: '#0f766e', backgroundColor: 'rgba(20,184,166,0.1)', borderWidth: 3, tension: 0.4, fill: true }]
+                        },
+                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: {display:false} }, scales: { y: {beginAtZero:true}, x:{grid:{display:false}} } }
+                    });
+                }
+
+                const stemCtx = document.getElementById('stemAppChart')?.getContext('2d');
+                if(stemCtx) {
+                    state.charts.stem = new Chart(stemCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: i18n.th.chart_stem_labels,
+                            datasets: [{ data: [30,25,20,15,10], backgroundColor: ['#f59e0b','#3b82f6','#ef4444','#10b981','#9ca3af'], borderWidth: 0 }]
+                        },
+                        options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: {position:'right', labels:{boxWidth:12}} } }
+                    });
+                }
+
+                const pTrace1 = { x: [1200,950,800], y: ['USA','China','EU'], name: 'Total', orientation: 'h', type: 'bar', marker: {color:'#3b82f6', opacity:0.8} };
+                const pTrace2 = { x: [400,600,200], y: ['USA','China','EU'], name: 'Stem Cell', orientation: 'h', type: 'bar', marker: {color:'#f59e0b', opacity:0.8} };
+                Plotly.newPlot('globalComparisonChart', [pTrace1, pTrace2], {
+                    barmode: 'group', paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+                    font: { family: "'Noto Sans Thai', sans-serif", color: '#666' }, margin: {l:60,r:20,t:20,b:40},
+                    xaxis: { gridcolor: '#e5e5e5', title: i18n.th.chart_plotly_labels[0] }, legend: {orientation:'h', y:1.1}
+                }, {responsive: true, displayModeBar: false});
+
+                updateChartsTheme();
+            }
+
+            function init() {
+                applyTheme();
+                setLang('th');
+                setTimeout(initCharts, 500); 
+                
+                // Counter Animation
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(e => {
+                        if(e.isIntersecting) {
+                            document.querySelectorAll('.counter').forEach(c => {
+                                const t = +c.getAttribute('data-target');
+                                const inc = t / 100;
+                                let cur = 0;
+                                const upd = () => { cur+=inc; if(cur<t){c.innerText=Math.ceil(cur);requestAnimationFrame(upd)}else{c.innerText=t} };
+                                upd();
+                            });
+                            obs.disconnect();
+                        }
+                    });
+                });
+                const el = document.querySelector('.counter');
+                if(el) obs.observe(el);
+            }
+
+            return { init, setLang, toggleTheme, updateTechView };
+        })();
+
+        document.addEventListener('DOMContentLoaded', window.app.init);
+    </script>
+</body>
+</html>
